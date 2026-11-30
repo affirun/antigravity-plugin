@@ -13,24 +13,44 @@ Both save to your Affirun account (벤치마킹 > 원본 찾기), where you play
 
 | 필요한 것 | 비고 |
 |---|---|
-| Google Antigravity | 앱, CLI(`agy`), IDE 모두 된다 |
-| Chrome 144 이상 | `chrome://inspect/#remote-debugging` 에서 "Allow remote debugging for this browser instance" 를 켠다. 에이전트가 처음 붙을 때 크롬이 묻는 창에서 Allow 를 누른다 |
+| Google Antigravity 앱 | [antigravity.google/download](https://antigravity.google/download) |
+| 브라우저 하나 | 내 크롬(Chrome 144 이상, 원격 디버깅) 또는 Ego Lite (`ego-browser`) |
 | 어피런 Business 플랜 | 두 스킬 모두 Business 전용이다. 다른 플랜이면 시작하지 않고 결제 안내만 한다 |
-| 어피런 다운로더 익스텐션 | 찾은 영상을 앱으로 받는다. 크롬에 설치한다 |
-| `node` 18+ (`npx`), `curl`, `ffmpeg` | 스킬과 Chrome DevTools MCP 가 쓰는 로컬 도구 |
-| 크롬에서 틱톡, 더우인, 레드노트, 어피런 로그인 | 더우인·레드노트는 로그아웃이면 검색 결과가 없다 |
+| 어피런 다운로더 익스텐션 | 찾은 영상을 앱으로 받는다. 쓰는 브라우저에 설치한다 |
+| `git`, `node` 18+ (`npx`), `curl`, `ffmpeg` | `git` 은 설치와 업데이트에, 나머지는 스킬과 Chrome DevTools MCP 가 쓴다 |
+| 그 브라우저에서 틱톡, 더우인, 레드노트, 어피런 로그인 | 더우인·레드노트는 로그아웃이면 검색 결과가 없다 |
 
-Antigravity 앱의 내장 브라우저는 쓰지 않는다. 내장 브라우저에는 내 사이트 로그인과 다운로더 익스텐션이 없어서, 이 플러그인은 Chrome DevTools MCP 로 내 크롬에 붙는다.
+내 크롬을 쓰려면 `chrome://inspect/#remote-debugging` 에서 "Allow remote debugging for this browser instance" 를 켠다. 에이전트가 처음 붙을 때 크롬이 묻는 창에서 Allow 를 누른다. Antigravity 앱의 내장 브라우저는 쓰지 않는다: 내 사이트 로그인과 다운로더 익스텐션이 없다.
 
 ## 설치
 
+이 플러그인은 Antigravity 마켓에 없다. Antigravity 가 플러그인을 읽는 폴더에 받는다.
+
+Mac (터미널):
+
 ```
-agy plugin install https://github.com/affirun/antigravity-plugin
+git clone https://github.com/affirun/antigravity-plugin.git ~/.gemini/config/plugins/affirun
 ```
 
-`agy` 가 없으면 이 폴더를 `~/.gemini/config/plugins/affirun` 으로 복사하고 Antigravity 를 다시 연다.
+Windows (명령 프롬프트):
 
-설치한 뒤 Customizations > Installed > Affirun 의 MCP 에서 `affirun` 을 어피런 계정으로 로그인한다 (권한 `read`, `content:create`).
+```
+git clone https://github.com/affirun/antigravity-plugin.git "%USERPROFILE%\.gemini\config\plugins\affirun"
+```
+
+Antigravity 의 Customizations > Installed 에서 Plugins 에 Affirun 이 보이면 된다. 안 보이면 Antigravity 를 다시 연다.
+
+그다음 Customizations > Installed > Affirun > Accounts 에서 `affirun` 의 Sign in 을 눌러 어피런 계정으로 로그인하고 허용한다 (권한 `read`, `content:create`). 연결되면 CONNECTED 가 보인다.
+
+## 업데이트
+
+Antigravity 는 이 플러그인을 저절로 업데이트하지 않는다. 가끔 받는다:
+
+```
+git -C ~/.gemini/config/plugins/affirun pull
+```
+
+Windows 는 `git -C "%USERPROFILE%\.gemini\config\plugins\affirun" pull`.
 
 ## 쓰기
 
@@ -40,6 +60,8 @@ agy plugin install https://github.com/affirun/antigravity-plugin
 ```
 
 기본은 빠른 모드이고, "최대한 찾아줘" 라고 하면 30~60분 동안 꼼꼼히 찾는다.
+
+새 대화의 프로젝트는 No Project 로 두고, 모델은 Gemini 4 Neon High 처럼 추론이 높은 것을 고른다. 릴스를 내려받고 Ego Lite 를 부르는 명령은 Antigravity 터미널 샌드박스 밖에서 돌아야 해서, 설정에 따라 실행해도 되는지 묻는다.
 
 ## 알아 둘 것
 
