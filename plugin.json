@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "affirun",
+  "displayName": "Affirun",
+  "version": "0.2.0",
+  "description": "Find the source footage and the Coupang product behind a viral reel, in your own Chrome, and save both to your Affirun account.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "이 릴스 원본 영상 찾아줘 https://www.instagram.com/reel/<code>/",
+    "이 릴스 쿠팡 상품 찾아줘 https://www.instagram.com/reel/<code>/"
+  ],
+  "author": {
+    "name": "Affirun",
+    "url": "https://affirun.com"
+  },
+  "homepage": "https://affirun.com",
+  "repository": "https://github.com/affirun/antigravity-plugin",
+  "license": "Proprietary",
+  "keywords": [
+    "affirun",
+    "coupang",
+    "reels",
+    "douyin",
+    "tiktok",
+    "rednote"
+  ]
+}
